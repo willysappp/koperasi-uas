@@ -1,0 +1,25 @@
+
+# Environment dan konfigurasi rahasia
+.env
+.env.*
+!.env.example
+
+# File sementara dan log
+*.log
+*.tmp
+*.bak
+
+# Arsip
+*.zip
+
+# Folder dependency
+/vendor/
+/node_modules/
+
+# File upload sementara
+/uploads/*
+!/uploads/.gitkeep
+
+# Konfigurasi lokal yang tidak diunggah
+/config/config.php
+/config/database.php

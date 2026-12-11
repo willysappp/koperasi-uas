@@ -1,0 +1,81 @@
+:root {
+  --ink: #1c2a28;
+  --muted: #5d6b68;
+  --paper: #f4f5f2;
+  --panel: #ffffff;
+  --line: #dde2dd;
+  --brand: #17604f;
+  --brand-dark: #0f3f35;
+  --sidebar: #12302b;
+  --sand: #c9a45c;
+  --bs-body-font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-link-color: var(--brand);
+  --bs-link-hover-color: var(--brand-dark);
+}
+
+body { background: var(--paper); color: var(--ink); }
+.btn-primary { --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark); }
+.btn:focus-visible, .form-control:focus, .form-select:focus, .nav-link:focus-visible {
+  box-shadow: 0 0 0 .2rem rgba(23, 96, 79, .35); outline: none; }
+
+/* Sidebar */
+.sidebar.sidebar { --bs-offcanvas-width: 248px; --bs-offcanvas-bg: #12302b; width: 248px; height: 100vh;
+  background-color: #12302b !important; color: #fff !important;
+  border-right: 1px solid rgba(255,255,255,.08); visibility: visible !important; }
+.sidebar-isi { display: flex; flex-direction: column; height: 100%; min-height: 100vh; padding: 1.25rem 1rem;
+  background: #12302b; color: #fff; }
+.merek { display: flex; align-items: center; gap: .75rem; color: #fff !important; text-decoration: none;
+  font-weight: 600; line-height: 1.15; margin-bottom: 1.5rem; }
+.merek i { font-size: 1.9rem; color: #c9a45c !important; }
+.sidebar .grup { margin: 1.1rem .5rem .35rem; font-size: .8rem; color: #d9e2df !important; }
+.sidebar .nav-link { color: #fff !important; border-radius: .4rem; padding: .45rem .75rem;
+  font-weight: 500; text-decoration: none; opacity: 1 !important; }
+.sidebar .nav-link i { width: 1.4rem; display: inline-block; color: #f4dca8 !important;
+  opacity: 1 !important; }
+.sidebar .nav-link:hover { background: rgba(255,255,255,.12); color: #fff !important; }
+.sidebar .nav-link.aktif { background: rgba(201,164,92,.28); color: #fff !important;
+  box-shadow: inset 3px 0 0 var(--sand); }
+.sidebar .pengguna { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.12); }
+.sidebar .pengguna, .sidebar .pengguna .fw-semibold { color: #fff !important; }
+.sidebar .pengguna .text-white-50 { color: #d9e2df !important; }
+@media (min-width: 992px) {
+  .sidebar { position: fixed; inset: 0 auto 0 0; overflow-y: auto; }
+  .konten { margin-left: 248px; }
+}
+
+/* Konten */
+.konten { padding: 1.5rem; max-width: 1280px; }
+.judul-halaman { margin-bottom: 1.25rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1.25rem; }
+.panel + .panel { margin-top: 1rem; }
+.panel h2 { font-size: 1rem; font-weight: 600; margin-bottom: .9rem; }
+.table { --bs-table-bg: transparent; }
+.table thead th { font-weight: 600; color: var(--muted); border-bottom-color: var(--line); white-space: nowrap; }
+.angka { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.label-form { font-weight: 500; font-size: .92rem; }
+
+/* Ringkasan dashboard */
+.ringkas { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem 1.15rem; height: 100%; }
+.ringkas .nilai { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ringkas .ket { color: var(--muted); font-size: .9rem; }
+.ringkas.utama { background: var(--brand); border-color: var(--brand); color: #fff; }
+.ringkas.utama .ket { color: rgba(255,255,255,.75); }
+
+/* Login */
+.halaman-login { min-height: 100vh; display: grid; grid-template-columns: 1fr; background: var(--paper); }
+.login-brand { background: var(--sidebar); color: #fff; padding: 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.login-brand i { font-size: 3rem; color: var(--sand); }
+.login-brand h1 { font-size: 2rem; font-weight: 600; margin-top: 1rem; }
+.login-form { padding: 2.5rem 1.5rem; display: flex; align-items: center; justify-content: center; }
+.login-form form { width: 100%; max-width: 360px; }
+@media (min-width: 900px) { .halaman-login { grid-template-columns: 5fr 4fr; } .login-brand { padding: 4rem; } }
+
+/* Cetak */
+.kop-cetak { text-align: center; margin-bottom: 1rem; border-bottom: 2px solid #000; padding-bottom: .5rem; }
+body.mode-cetak { background: #fff; }
+body.mode-cetak .konten { margin: 0; max-width: none; padding: 0; }
+body.mode-cetak .panel { border: 0; padding: 0; }
+@media print { .tanpa-cetak { display: none !important; } }
